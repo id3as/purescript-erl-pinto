@@ -102,11 +102,7 @@ instance
   HasProcess appMsg (ServerPid const stop state m) where
   getProcess (ServerPid rawPid) = unsafeCoerce rawPid
 
-instance
-  ( MonadProcessTrans m innerState appMsg parsedMsg
-  , Monad m
-  ) =>
-  HasPid (ServerPid const stop state m) where
+instance HasPid (ServerPid const stop state m) where
   getPid = unsafeCoerce
 
 instance Show (ServerPid cont stop state m) where
@@ -344,9 +340,8 @@ foreign import callFFI
   -> Effect reply
 
 call
-  :: forall reply cont stop appMsg parsedMsg state m mState
-   . MonadProcessTrans m mState appMsg parsedMsg
-  => ServerRef cont stop state m
+  :: forall reply cont stop state m
+   . ServerRef cont stop state m
   -> CallFn reply cont stop state m
   -> Effect reply
 call r callFn = callFFI (registryInstance r) callFn
@@ -359,9 +354,8 @@ foreign import callWithTimeoutFFI
   -> Effect reply
 
 callWithTimeout
-  :: forall reply cont stop appMsg parsedMsg state m mState
-   . MonadProcessTrans m mState appMsg parsedMsg
-  => Timeout
+  :: forall reply cont stop state m
+   . Timeout
   -> ServerRef cont stop state m
   -> CallFn reply cont stop state m
   -> Effect reply
@@ -374,10 +368,8 @@ foreign import castFFI
   -> Effect Unit
 
 cast
-  :: forall cont stop appMsg parsedMsg state m mState
-   . MonadProcessTrans m mState appMsg parsedMsg
-  => Monad m
-  => ServerRef cont stop state m
+  :: forall cont stop state m
+   . ServerRef cont stop state m
   -> CastFn cont stop state m
   -> Effect Unit
 cast r castFn = castFFI (registryInstance r) castFn
@@ -388,10 +380,8 @@ foreign import stopFFI
   -> Effect Unit
 
 stop
-  :: forall cont stop appMsg parsedMsg state m mState
-   . MonadProcessTrans m mState appMsg parsedMsg
-  => Monad m
-  => ServerRef cont stop state m
+  :: forall cont stop state m
+   . ServerRef cont stop state m
   -> Effect Unit
 stop r = stopFFI $ registryInstance r
 

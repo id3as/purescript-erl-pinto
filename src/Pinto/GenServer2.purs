@@ -128,40 +128,30 @@ start'
 start' = CS.start'
 
 call
-  :: forall reply appMsg parsedMsg state m mState
-   . MonadProcessHandled m parsedMsg
-  => MonadProcessTrans m mState appMsg parsedMsg
-  => ServerRef state m
+  :: forall reply state m
+   . ServerRef state m
   -> CallFn reply state m
   -> Effect reply
 call = CS.call
 
 callWithTimeout
-  :: forall reply appMsg parsedMsg state m mState
-   . MonadProcessHandled m parsedMsg
-  => MonadProcessTrans m mState appMsg parsedMsg
-  => Timeout
+  :: forall reply state m
+   . Timeout
   -> ServerRef state m
   -> CallFn reply state m
   -> Effect reply
 callWithTimeout = CS.callWithTimeout
 
 cast
-  :: forall appMsg parsedMsg state m mState
-   . MonadProcessHandled m parsedMsg
-  => MonadProcessTrans m mState appMsg parsedMsg
-  => Monad m
-  => ServerRef state m
+  :: forall state m
+   . ServerRef state m
   -> CastFn state m
   -> Effect Unit
 cast = CS.cast
 
 stop
-  :: forall appMsg parsedMsg state m mState
-   . MonadProcessHandled m parsedMsg
-  => MonadProcessTrans m mState appMsg parsedMsg
-  => Monad m
-  => ServerRef state m
+  :: forall state m
+   . ServerRef state m
   -> Effect Unit
 stop = CS.stop
 
